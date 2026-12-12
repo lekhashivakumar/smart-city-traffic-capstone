@@ -40,6 +40,22 @@ The imputation loop uses the median of valid observations in the same year and m
 
 For traffic summaries, count each timestamp once. This gives 3,290.65 vehicles per observed hour and 6,107 hours above 5,500, matching Part 1. For future forecasting, fit imputation statistics on training data only to avoid using future observations.
 
+## Task 2. Engineering hourly features
+
+[Feature engineering](feature_engineering.py) writes one row per observed timestamp to `data/processed/traffic_features.csv` (40,575 rows, 28 columns). It averages temperature and cloud readings, keeps maximum hourly rain and snow, and retains one agreed vehicle count. Each weather label has a binary flag, so rain and drizzle can coexist. Fog, mist, haze or smoke indicate possible reduced visibility. Positive rainfall, rain or drizzle triggers the rain flag.
+
+Monday is day 0. Saturday and Sunday are weekend days. A sine and cosine pair maps hour onto a 24-hour cycle, keeping 23:00 close to midnight. Temperature in Celsius and cloud cover use population z-scores. A constant column maps to zero.
+
+Hourly vehicle quartiles define the target. Low includes counts up to 1,248.5, Medium ends at 3,427, High ends at 4,952 and Severe covers higher counts. These relative bands differ from the fixed Part 1 rule. For modelling, refit scalers and thresholds on training observations only. Exclude volume and its derived labels from predictors of that same volume.
+
+## Task 3. Traffic patterns
+
+The [plotting module](visualizations.py) regenerates these figures on each default run.
+
+1. [Hourly demand](figures/hourly.png) peaks at 16:00 on weekdays (6,241 vehicles per hour) and 13:00 on weekends (4,408). A weekday schedule would miss the earlier weekend peak.
+2. [Day of week](figures/weekly.png) shows the highest hourly mean on Fridays (3,675) and the lowest on Sundays (2,426).
+3. [Weekday congestion](figures/congestion.png) shows that 91.15% of observed weekday 16:00 hours exceeded 5,500 vehicles. Orange bars indicate at least half the observed hours crossed the threshold. Volume alone cannot establish delays.
+
 ## Logging
 
 The entry point configures a named logger with console and UTF-8 file handlers. Each run replaces the sample log. Every entry includes its timestamp, severity, module and message.

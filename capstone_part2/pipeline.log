@@ -1,22 +1,25 @@
-2026-12-13 06:04:44,352 | INFO | pipeline | Loaded Metro_Interstate_Traffic_Volume.csv: 48204 rows, 9 columns
-2026-12-13 06:04:44,352 | INFO | pipeline | Validated all nine source columns
-2026-12-13 06:04:44,363 | INFO | pipeline | Standardised holiday or filled missing labels: 0 rows
-2026-12-13 06:04:44,372 | INFO | pipeline | Standardised weather_main or filled missing labels: 0 rows
-2026-12-13 06:04:44,390 | WARNING | pipeline | Standardised weather_description or filled missing labels: 1730 rows
-2026-12-13 06:04:44,410 | INFO | pipeline | Dropped invalid or non-hourly timestamps: 0 rows
-2026-12-13 06:04:44,491 | INFO | pipeline | Dropped missing, negative or fractional traffic counts: 0 rows
-2026-12-13 06:04:44,507 | WARNING | pipeline | Removed duplicate rows after standardisation: 17 rows
-2026-12-13 06:04:44,530 | WARNING | pipeline | Detected missing or invalid temp (Kelvin <= 0): 10 rows
-2026-12-13 06:04:44,531 | WARNING | pipeline | Imputed temp with 2014-01 median due to Kelvin <= 0 or missing data: 4 rows
-2026-12-13 06:04:44,532 | WARNING | pipeline | Imputed temp with 2014-02 median due to Kelvin <= 0 or missing data: 6 rows
-2026-12-13 06:04:44,534 | WARNING | pipeline | Detected missing or invalid rain_1h (rain outside 0-9000 mm): 1 row
-2026-12-13 06:04:44,535 | WARNING | pipeline | Imputed rain_1h with 2016-07 median due to rain outside 0-9000 mm or missing data: 1 row
-2026-12-13 06:04:44,536 | INFO | pipeline | Detected missing or invalid snow_1h (negative snow): 0 rows
-2026-12-13 06:04:44,538 | INFO | pipeline | Detected missing or invalid clouds_all (cloud cover outside 0-100%): 0 rows
-2026-12-13 06:04:44,552 | INFO | pipeline | Removed rows made identical by imputation: 0 rows
-2026-12-13 06:04:44,571 | INFO | pipeline | Validated 40575 distinct hours; retained separate weather observations
-2026-12-13 06:04:44,704 | INFO | pipeline | Saved traffic_clean.csv: 48187 rows, 9 columns
-2026-12-13 06:04:44,704 | INFO | feature_engineering | Before feature engineering: 48187 rows, 9 columns
-2026-12-13 06:04:44,730 | INFO | feature_engineering | Combined weather labels for 40575 distinct timestamps
-2026-12-13 06:04:44,744 | INFO | feature_engineering | After feature engineering: 40575 rows, 28 columns
-2026-12-13 06:04:45,023 | INFO | pipeline | Saved traffic_features.csv: 40575 rows, 28 columns
+2026-12-13 06:05:58,548 | INFO | pipeline | Loaded Metro_Interstate_Traffic_Volume.csv: 48204 rows, 9 columns
+2026-12-13 06:05:58,549 | INFO | pipeline | Validated all nine source columns
+2026-12-13 06:05:58,559 | INFO | pipeline | Standardised holiday or filled missing labels: 0 rows
+2026-12-13 06:05:58,566 | INFO | pipeline | Standardised weather_main or filled missing labels: 0 rows
+2026-12-13 06:05:58,581 | WARNING | pipeline | Standardised weather_description or filled missing labels: 1730 rows
+2026-12-13 06:05:58,602 | INFO | pipeline | Dropped invalid or non-hourly timestamps: 0 rows
+2026-12-13 06:05:58,686 | INFO | pipeline | Dropped missing, negative or fractional traffic counts: 0 rows
+2026-12-13 06:05:58,700 | WARNING | pipeline | Removed duplicate rows after standardisation: 17 rows
+2026-12-13 06:05:58,723 | WARNING | pipeline | Detected missing or invalid temp (Kelvin <= 0): 10 rows
+2026-12-13 06:05:58,724 | WARNING | pipeline | Imputed temp with 2014-01 median due to Kelvin <= 0 or missing data: 4 rows
+2026-12-13 06:05:58,725 | WARNING | pipeline | Imputed temp with 2014-02 median due to Kelvin <= 0 or missing data: 6 rows
+2026-12-13 06:05:58,727 | WARNING | pipeline | Detected missing or invalid rain_1h (rain outside 0-9000 mm): 1 row
+2026-12-13 06:05:58,728 | WARNING | pipeline | Imputed rain_1h with 2016-07 median due to rain outside 0-9000 mm or missing data: 1 row
+2026-12-13 06:05:58,730 | INFO | pipeline | Detected missing or invalid snow_1h (negative snow): 0 rows
+2026-12-13 06:05:58,732 | INFO | pipeline | Detected missing or invalid clouds_all (cloud cover outside 0-100%): 0 rows
+2026-12-13 06:05:58,744 | INFO | pipeline | Removed rows made identical by imputation: 0 rows
+2026-12-13 06:05:58,760 | INFO | pipeline | Validated 40575 distinct hours; retained separate weather observations
+2026-12-13 06:05:58,903 | INFO | pipeline | Saved traffic_clean.csv: 48187 rows, 9 columns
+2026-12-13 06:05:58,903 | INFO | feature_engineering | Before feature engineering: 48187 rows, 9 columns
+2026-12-13 06:05:58,926 | INFO | feature_engineering | Combined weather labels for 40575 distinct timestamps
+2026-12-13 06:05:58,940 | INFO | feature_engineering | After feature engineering: 40575 rows, 28 columns
+2026-12-13 06:05:59,289 | INFO | pipeline | Saved traffic_features.csv: 40575 rows, 28 columns
+2026-12-13 06:05:59,477 | INFO | visualizations | Saved figure figures/hourly.png
+2026-12-13 06:05:59,597 | INFO | visualizations | Saved figure figures/weekly.png
+2026-12-13 06:05:59,750 | INFO | visualizations | Saved figure figures/congestion.png

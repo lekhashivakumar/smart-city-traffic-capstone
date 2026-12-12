@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 import pandas as pd
 import feature_engineering
+import visualizations
 
 logger = logging.getLogger(__name__)
 HERE = Path(__file__).resolve().parent
@@ -137,7 +138,7 @@ def main():
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
     formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(module)s | %(message)s")
-    loggers = [logger, feature_engineering.logger]
+    loggers = [logger, feature_engineering.logger, visualizations.logger]
     console = logging.StreamHandler()
     console.setFormatter(formatter)
     for target in loggers:
@@ -157,6 +158,8 @@ def main():
         cleaned = run(args.input, args.output)
         hourly = feature_engineering.build_features(cleaned)
         save_csv(hourly, feature_path)
+        figures = HERE / "figures" if args.output == OUTPUT else args.output.parent / "figures"
+        visualizations.make_figures(hourly, figures)
     except (OSError, ValueError, pd.errors.ParserError, pd.errors.EmptyDataError, OverflowError):
         logger.error("Pipeline stopped. Check the CSV and file permissions.", exc_info=True)
         return 1
