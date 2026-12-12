@@ -54,9 +54,22 @@ Open http://127.0.0.1:5000 and choose Next-hour forecast to compare the last-cou
 
 These are retrospective version 1.0 records. Keep the corresponding scripts, models and tables together. The importer assumes the documented settings and does not retrain models. See the notebook for comparison limits. Task 6 can reuse the local store for new training runs and deployment checks.
 
+## Run Task 5
+
+Open [the travel timing notebook](05_recommendations.ipynb) using the Task 1 environment. Run Part 2 first if the processed CSVs are missing. The [recommendation tool](recommend.py) uses the saved Task 1 volume model and Task 2 weather groups. It runs independently of MLflow. From the repository root try these commands.
+
+```powershell
+python capstone_part3/recommend.py weekday 6 12
+python capstone_part3/recommend.py weekend 15 21 --weather rain
+python -m unittest discover -s capstone_part3 -p test_recommend.py -v
+```
+
+Choose weekday or weekend and a start and exclusive end hour within 0?24 local time. Weather choices are any (default), rain, adverse and other. Each candidate needs 15 pre-2018 observations. The tool ranks hourly mean model estimates and breaks ties by earliest hour. It compares departure times on westbound I-94. It has no live speed, travel time or alternative route data.
+
+The [2018 check](recommendation_checks.csv) covers 152 overlapping scenarios. Nine rainy weekend intervals lacked five observations for every candidate. In 135 of 143 evaluated scenarios the chosen hour had the lowest observed mean. A historical-mean rule agreed with the model in 142 cases. There is no clear advantage to model complexity in this comparison.
+
 ## Remaining assignment tasks
 
-5. Recommend travel windows by day type and weather for this corridor.
 6. Track versions, serve predictions through an API and simulate drift alerts.
 7. Evaluate uneven errors, coverage, oversight and sustainability.
 
