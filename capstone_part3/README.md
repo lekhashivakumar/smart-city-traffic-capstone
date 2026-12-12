@@ -38,9 +38,24 @@ Select the environment's Python kernel and Run All Cells. For a script-only run 
 
 Each forecast requires six consecutive observed counts. The training period ends in 2016, 2017 selects the epoch and 2018 supplies 6,461 eligible test hours. The one-hour LSTM achieved MAE 171.66 versus 586.07 for persistence. Exact grouped SHAP explains the LSTM on 64 sampled test hours against 32 training windows. Lag 1 is the most recent observed hour. Model results can vary slightly across platforms.
 
+## Run Task 4
+
+Open [the comparison notebook](04_mlflow.ipynb) to review seven runs without a server. The [portable MLflow export](mlflow_runs.json) contains run IDs, version tags, parameters, metrics and artifact checksums for the Tasks 1?3 checkpoint. The MLflow database and local artifact copies stay in the ignored data/processed/mlflow folder.
+
+To recreate the store from existing models and tables, run these commands from the repository root in PowerShell with Python 3.13.
+
+```powershell
+python -m pip install -r capstone_part3/requirements_task4.txt
+python capstone_part3/track_experiments.py
+mlflow ui --backend-store-uri sqlite:///data/processed/mlflow/runs.db --host 127.0.0.1 --port 5000
+```
+
+Open http://127.0.0.1:5000 and choose Next-hour forecast to compare the last-count baseline with the LSTM. Stop the server with Ctrl+C. A new store generates new run IDs and rewrites the export. The [import script](track_experiments.py) reuses identical finished runs within a store.
+
+These are retrospective version 1.0 records. Keep the corresponding scripts, models and tables together. The importer assumes the documented settings and does not retrain models. See the notebook for comparison limits. Task 6 can reuse the local store for new training runs and deployment checks.
+
 ## Remaining assignment tasks
 
-4. Use MLflow to compare experiments and discuss limitations.
 5. Recommend travel windows by day type and weather for this corridor.
 6. Track versions, serve predictions through an API and simulate drift alerts.
 7. Evaluate uneven errors, coverage, oversight and sustainability.

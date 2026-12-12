@@ -1,0 +1,203 @@
+[
+  {
+    "experiment": "Same-hour volume",
+    "metrics": {
+      "MAE": 801.989502127258,
+      "R2": 0.7344716002334148
+    },
+    "name": "ridge",
+    "origin": "historical import",
+    "params": {
+      "algorithm": "ridge",
+      "alpha": "1.0",
+      "input_set": "calendar_holiday_weather",
+      "scaler": "StandardScaler",
+      "target": "vehicles",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "780f34166e9947779229079bf6521e0f",
+    "sha256": {
+      "metrics.csv": "846e65054d711a0515c5d7c47728351d527001b3cf7783df4b81b8d0a06295c6",
+      "models/ridge.joblib": "bc411f17837f6d543ba3cb79f8a1ed26993d3abf82391a4eb0a20b55748489e2",
+      "supervised.py": "4fbe1d13d1213e975a8865dafbc06c4aeb32521f3162fee095aa096da7e24256"
+    },
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "experiment": "Same-hour volume",
+    "metrics": {
+      "MAE": 235.8399196622002,
+      "R2": 0.9622867837262816
+    },
+    "name": "boost_volume",
+    "origin": "historical import",
+    "params": {
+      "algorithm": "boost_volume",
+      "early_stopping": "False",
+      "input_set": "calendar_holiday_weather",
+      "max_iter": "100",
+      "seed": "42",
+      "target": "vehicles",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "cab4ab4cf3724606bdca5c978e62ddef",
+    "sha256": {
+      "metrics.csv": "846e65054d711a0515c5d7c47728351d527001b3cf7783df4b81b8d0a06295c6",
+      "models/boost_volume.joblib": "417a9e08c7848c95df41df38396c2721efb110b0618e0b6d392f3c03db5cc51b",
+      "supervised.py": "4fbe1d13d1213e975a8865dafbc06c4aeb32521f3162fee095aa096da7e24256"
+    },
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "experiment": "Proxy classification",
+    "metrics": {
+      "F1": 0.7943060498220641,
+      "ROC_AUC": 0.9837017202580676,
+      "accuracy": 0.95576304913516,
+      "precision": 0.811046511627907,
+      "recall": 0.7782426778242678
+    },
+    "name": "logistic",
+    "origin": "historical import",
+    "params": {
+      "algorithm": "logistic",
+      "input_set": "calendar_holiday_weather",
+      "max_iter": "1000",
+      "scaler": "StandardScaler",
+      "target": "weather_volume_proxy",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "61ac1d9d89004bb585e403e63ed84d52",
+    "sha256": {
+      "metrics.csv": "846e65054d711a0515c5d7c47728351d527001b3cf7783df4b81b8d0a06295c6",
+      "models/logistic.joblib": "1497389f4653132a5ef06c7df25cb60bd6edb709d77c908a2933757ef70ec705",
+      "supervised.py": "4fbe1d13d1213e975a8865dafbc06c4aeb32521f3162fee095aa096da7e24256"
+    },
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "experiment": "Proxy classification",
+    "metrics": {
+      "F1": 0.9443298969072164,
+      "ROC_AUC": 0.9979700590301558,
+      "accuracy": 0.987601408235114,
+      "precision": 0.9308943089430894,
+      "recall": 0.9581589958158996
+    },
+    "name": "boost_proxy",
+    "origin": "historical import",
+    "params": {
+      "algorithm": "boost_proxy",
+      "early_stopping": "False",
+      "input_set": "calendar_holiday_weather",
+      "max_iter": "100",
+      "seed": "42",
+      "target": "weather_volume_proxy",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "fe1d9ed1ddc44a8c8ef678d0171bebfc",
+    "sha256": {
+      "metrics.csv": "846e65054d711a0515c5d7c47728351d527001b3cf7783df4b81b8d0a06295c6",
+      "models/boost_proxy.joblib": "fbcf295cec2ebd99182885492a61b2481eb81ba0b5ff80e754daad2341b6adeb",
+      "supervised.py": "4fbe1d13d1213e975a8865dafbc06c4aeb32521f3162fee095aa096da7e24256"
+    },
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "experiment": "Traffic conditions",
+    "metrics": {
+      "inertia": 26287.42960907,
+      "silhouette": 0.43297998
+    },
+    "name": "kmeans",
+    "origin": "historical import",
+    "params": {
+      "k": "7",
+      "n_init": "10",
+      "sample_hours": "2500",
+      "seed": "42",
+      "train_end": "2017"
+    },
+    "run_id": "922018ac237e4a9eb528fc88089df4f2",
+    "sha256": {
+      "cluster_profiles.csv": "727ee51b451de13cfd661bbaaec9499112109abb7dd28953ce39b60518ff6725",
+      "cluster_selection.csv": "4cda618d1dc41a754a825118ce36f7be39fc501897a7865ab0c7839b3d69cb66",
+      "congestion_rules.csv": "cc563faf9cc0f76cca7636b6ce46a454e2198f05d35e42c49ba76ba4e7a4cda6",
+      "models/traffic_clusters.joblib": "7ec27a82bc72a17450d132ae3d9d2b63829e8858900ff3fc6e332a4fdbd2ac33",
+      "unsupervised.py": "c484c9d4f8bcc979f695cdb1a408b2870728c7b86144ca3978ac9a721a1953a5"
+    },
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "experiment": "Next-hour forecast",
+    "metrics": {
+      "MAE": 586.0656127929688,
+      "R2": 0.8311744332313538
+    },
+    "name": "persistence",
+    "origin": "historical import",
+    "params": {
+      "algorithm": "persistence",
+      "horizon_hours": "1",
+      "lookback": "1",
+      "test_hours": "6461",
+      "test_year": "2018"
+    },
+    "run_id": "19fc5b36d8a84f9792b1787a87e3199e",
+    "sha256": {
+      "demand.py": "de1e5d13b8752a25dc1d45933940cee76d56e38e6f3498134318530b8261b5e5",
+      "lstm_metrics.csv": "251f5936e90a4137e3dd5a12ffb43500a6ad04f227fe12b3a5690aa0e0bcc3a2",
+      "lstm_predictions.csv": "c95ceeecd00be8ca842c8b9f91345d6f56a05f908e266707f16e3b6c3640e94b"
+    },
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "experiment": "Next-hour forecast",
+    "metrics": {
+      "MAE": 171.66285705566406,
+      "R2": 0.9837760925292968,
+      "validation_mae": 178.6564178466797
+    },
+    "name": "lstm",
+    "origin": "historical import",
+    "params": {
+      "algorithm": "lstm",
+      "batch_size": "256",
+      "hidden_size": "24",
+      "horizon_hours": "1",
+      "learning_rate": "0.006",
+      "lookback": "6",
+      "seed": "42",
+      "selected_epoch": "15",
+      "test_hours": "6461",
+      "test_year": "2018",
+      "train_end": "2016",
+      "validation_year": "2017"
+    },
+    "run_id": "7253ba4a4ec249d69084c00bce4edc3a",
+    "sha256": {
+      "demand.py": "de1e5d13b8752a25dc1d45933940cee76d56e38e6f3498134318530b8261b5e5",
+      "lstm_history.csv": "b7b1b6cb2f0c6c8c45905ea5299187b2a18ae1a589acbc4e0ec69937fad30d90",
+      "lstm_metrics.csv": "251f5936e90a4137e3dd5a12ffb43500a6ad04f227fe12b3a5690aa0e0bcc3a2",
+      "lstm_predictions.csv": "c95ceeecd00be8ca842c8b9f91345d6f56a05f908e266707f16e3b6c3640e94b",
+      "lstm_shap.csv": "7efbf8ac5cb6ceed8348cd64f3a702e9b342e279a55b5622b4d35bd004898fb7",
+      "models/demand_lstm.pt": "34c07f7b805900529090e72feb8d72d67136c6b0c36e800587659f40060743e0"
+    },
+    "status": "FINISHED",
+    "version": "1.0"
+  }
+]
