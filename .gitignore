@@ -220,3 +220,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local traffic data and generated databases
+data/raw/
+data/processed/
+*.log
+!capstone_part2/pipeline.log
+!part2_python/pipeline.log
+Thumbs.db
+.DS_Store
+~$*

@@ -1,0 +1,13 @@
+.bail on
+BEGIN;
+CREATE TABLE traffic(
+ holiday TEXT, temp REAL NOT NULL, rain_1h REAL, snow_1h REAL,
+ clouds_all INTEGER, weather_main TEXT, weather_description TEXT,
+ date_time TEXT NOT NULL, traffic_volume INTEGER NOT NULL
+) STRICT;
+.import --csv --skip 1 data/Metro_Interstate_Traffic_Volume.csv traffic
+CREATE INDEX idx_hour ON traffic(date_time);
+COMMIT;
+.headers on
+.mode column
+.read part1_data_analytics/sql/task1.sql
