@@ -67,10 +67,29 @@ def main(argv=None):
     return 0
 
 
-if __name__ == "__main__":
+def cli(argv=None, log_path=HERE / "traffic_app.log"):
     logger.setLevel(logging.INFO)
     logger.propagate = False
-    for handler in (logging.StreamHandler(), logging.FileHandler(HERE / "traffic_app.log", encoding="utf-8")):
-        handler.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(module)s | %(message)s"))
-        logger.addHandler(handler)
-    raise SystemExit(main())
+    formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(module)s | %(message)s")
+    console = logging.StreamHandler()
+    console.setFormatter(formatter)
+    logger.addHandler(console)
+    handlers = [console]
+    try:
+        try:
+            file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        except OSError:
+            logger.error("Cannot open the command log. Check file permissions.")
+            return 1
+        handlers.append(file_handler)
+        file_handler.setFormatter(formatter)
+        logger.addHandler(file_handler)
+        return main(argv)
+    finally:
+        for handler in handlers:
+            logger.removeHandler(handler)
+            handler.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(cli())

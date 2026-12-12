@@ -1,5 +1,7 @@
 """Run with python -m unittest discover -s capstone_part2."""
 
+import io
+import traffic_app
 import logging
 import tempfile
 import unittest
@@ -27,6 +29,28 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(hourly.gt(5500).sum(), 6107)
         self.assertAlmostEqual(hourly.mean(), 3290.65047443)
 
+    def test_practice_paths(self):
+        paths = pipeline.destinations(Path("small.csv"), None)
+        for path in paths:
+            self.assertEqual(path.parent, pipeline.OUTPUT.parent / "practice" / "small")
+
+    def test_publish_rollback(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            old = stage / "old.csv"
+            old.write_text("old")
+            pending = stage / "pending.csv"
+            pending.write_text("new")
+            with self.assertRaises(OSError):
+                pipeline.publish({old: pending, stage / "chart.png": stage / "missing"}, stage)
+            self.assertEqual(old.read_text(), "old")
+
+    def test_log_open_error(self):
+        with tempfile.TemporaryDirectory() as folder, patch("sys.stderr", new_callable=io.StringIO) as err:
+            self.assertEqual(traffic_app.cli(["compare"], Path(folder)), 1)
+            self.assertIn("Cannot open", err.getvalue())
+            self.assertNotIn("Traceback", err.getvalue())
+
     def test_cleaning_rules(self):
         rows = [
             ["None", 0, 9831, 0, 20, " RAIN ", "Light rain", "2014-01-01 00:00:00", 0],
@@ -46,12 +70,12 @@ class PipelineTests(unittest.TestCase):
             src = Path(folder) / "bad.csv"
             dest = Path(folder) / "previous.csv"
             dest.write_text("previous", encoding="utf-8")
-            log = Path(folder) / "test.log"
+            log = Path(folder) / "previous.log"
             for contents in (None, "wrong,columns\n1,2", 'a,b\n"unfinished,2'):
                 if contents is not None:
                     src.write_text(contents, encoding="utf-8")
                 args = ["pipeline.py", "--input", str(src), "--output", str(dest)]
-                with patch.object(pipeline, "LOG", log), patch("sys.argv", args), patch("sys.stderr"):
+                with patch("sys.argv", args), patch("sys.stderr"):
                     self.assertEqual(pipeline.main(), 1)
                 self.assertIn("ERROR", log.read_text(encoding="utf-8"))
                 self.assertEqual(dest.read_text(encoding="utf-8"), "previous")

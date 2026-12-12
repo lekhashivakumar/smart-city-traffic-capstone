@@ -24,7 +24,9 @@ python capstone_part2/pipeline.py --debug
 python -m unittest discover -s capstone_part2 -v
 ```
 
-Use `--input` and `--output` with separate CSV paths for practice data. Only a successful run replaces the output. The script exits with code 1 on a handled pipeline failure.
+For practice, run `python capstone_part2/pipeline.py --input small.csv` from the repository root. Results and a diagnostic log go to `data/processed/practice/small/`. Use a different input stem for each experiment. Adding `--output trial.csv` instead creates `trial.csv`, `trial_features.csv`, `trial_figures/` and `trial.log` beside the selected output.
+
+The pipeline prepares both CSVs and all three charts before replacing files. It attempts to restore previous files on a replacement error. The diagnostic log records failed runs too. The script exits with code 1 on a handled pipeline failure.
 
 ## Decisions and checks
 

@@ -3,7 +3,8 @@
 import argparse
 import logging
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from shutil import copy2
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -110,31 +111,65 @@ def clean(frame):
     return df
 
 
-def run(source=SOURCE, output=OUTPUT):
-    if output.resolve() in {source.resolve(), SOURCE.resolve(), LOG.resolve()} or output.suffix.lower() != ".csv":
-        raise ValueError("Choose a separate CSV output path")
-    result = clean(load_csv(source))
-    save_csv(result, output)
-    return result
+CHARTS = ("hourly.png", "weekly.png", "congestion.png")
 
 
-def save_csv(result, output):
-    output.parent.mkdir(parents=True, exist_ok=True)
-    # Replace the previous result only after the complete CSV has been written.
-    with NamedTemporaryFile(dir=output.parent, delete=False) as temp:
-        pending = Path(temp.name)
+def destinations(source, output):
+    if output is None and source == SOURCE:
+        return OUTPUT, FEATURES, HERE / "figures", LOG
+    if output is None:
+        folder = OUTPUT.parent / "practice" / source.stem
+        return folder / OUTPUT.name, folder / FEATURES.name, folder / "figures", folder / LOG.name
+    if output.suffix.lower() != ".csv":
+        raise ValueError("Choose a CSV output path")
+    return (output, output.with_name(output.stem + "_features.csv"),
+            output.with_name(output.stem + "_figures"), output.with_suffix(".log"))
+
+
+def publish(files, stage):
+    backups = {}
+    for i, target in enumerate(files):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            backups[target] = copy2(target, stage / f"backup{i}")
+    replaced = []
     try:
-        result.to_csv(pending, index=False, date_format="%Y-%m-%d %H:%M:%S")
-        pending.replace(output)
-    finally:
-        pending.unlink(missing_ok=True)
-    logger.info("Saved %s: %d rows, %d columns", output.name, *result.shape)
+        for target, pending in files.items():
+            pending.replace(target)
+            replaced.append(target)
+    except OSError:
+        for target in reversed(replaced):
+            if target in backups:
+                backups[target].replace(target)
+            else:
+                target.unlink(missing_ok=True)
+        raise
+
+
+def run(source, output, features, figures):
+    cleaned = clean(load_csv(source))
+    hourly = feature_engineering.build_features(cleaned)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as folder:
+        stage = Path(folder)
+        files = {output: stage / "clean.csv", features: stage / "features.csv"}
+        for frame, target in [(cleaned, output), (hourly, features)]:
+            frame.to_csv(files[target], index=False, date_format="%Y-%m-%d %H:%M:%S")
+        visualizations.make_figures(hourly, stage / "figures")
+        for name in CHARTS:
+            files[figures / name] = stage / "figures" / name
+        if any(path.stat().st_size == 0 for path in files.values()):
+            raise ValueError("Empty output")
+        publish(files, stage)
+    for frame, target in [(cleaned, output), (hourly, features)]:
+        logger.info("Saved %s: %d rows, %d columns", target.name, *frame.shape)
+    logger.info("Published three charts to %s", figures.name)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=SOURCE)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
     formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(module)s | %(message)s")
@@ -147,19 +182,21 @@ def main():
         target.addHandler(console)
     handlers = [console]
     try:
-        file_handler = logging.FileHandler(LOG, mode="w", encoding="utf-8")
+        output, features, figures, log = destinations(args.input, args.output)
+        protected = {SOURCE.resolve(), args.input.resolve()}
+        if args.output is not None or args.input != SOURCE:
+            protected.update(path.resolve() for path in (OUTPUT, FEATURES, LOG))
+            protected.update((HERE / "figures" / name).resolve() for name in CHARTS)
+        targets = [output, features, log, *(figures / name for name in CHARTS)]
+        if any(path.resolve() in protected for path in targets):
+            raise ValueError("Choose separate paths for practice and source files")
+        log.parent.mkdir(parents=True, exist_ok=True)
+        file_handler = logging.FileHandler(log, mode="w", encoding="utf-8")
         file_handler.setFormatter(formatter)
         handlers.append(file_handler)
         for target in loggers:
             target.addHandler(file_handler)
-        feature_path = args.output.with_name(args.output.stem + "_features.csv") if args.output != OUTPUT else FEATURES
-        if feature_path.resolve() in {args.input.resolve(), SOURCE.resolve()}:
-            raise ValueError("Feature output would overwrite the input")
-        cleaned = run(args.input, args.output)
-        hourly = feature_engineering.build_features(cleaned)
-        save_csv(hourly, feature_path)
-        figures = HERE / "figures" if args.output == OUTPUT else args.output.parent / "figures"
-        visualizations.make_figures(hourly, figures)
+        run(args.input, output, features, figures)
     except (OSError, ValueError, pd.errors.ParserError, pd.errors.EmptyDataError, OverflowError):
         logger.error("Pipeline stopped. Check the CSV and file permissions.", exc_info=True)
         return 1
