@@ -140,4 +140,4 @@ The Word and PDF reports describe the saved v2 forecast and the Task 1 proxy cla
 
 ## Final submission
 
-The consolidated capstone report across all three parts remains to be prepared.
+Read the consolidated report for Parts 1 to 3 in [PDF](final_capstone_report.pdf) or [Word](final_capstone_report.docx). It covers the findings, methods, operational recommendations and limitations. The evidence links refer to the reviewed project snapshot at commit 065c56a.
