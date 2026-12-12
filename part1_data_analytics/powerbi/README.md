@@ -1,6 +1,6 @@
 # Task 4. I-94 traffic intelligence
 
-Open [Traffic.pbix](Traffic.pbix) in Power BI Desktop. The saved report contains the data. For a refresh on another computer, choose **Home > Transform data**, select **Traffic**, open **Advanced Editor** and change CsvPath to the full path of data/Metro_Interstate_Traffic_Volume.csv. Choose **Done > Close & Apply**.
+Open [I94-Traffic.pbix](I94-Traffic.pbix) in Power BI Desktop. The saved report contains the data. For a refresh on another computer, choose **Home > Transform data**, select **Traffic**, open **Advanced Editor** and change CsvPath to the full path of data/Metro_Interstate_Traffic_Volume.csv. Choose **Done > Close & Apply**.
 
 ## 4.1 Power Query preparation
 
@@ -19,8 +19,8 @@ Extract Day and Hour from the timestamp. Low means fewer than 4,500 vehicles, Me
 
 ## 4.3 Filters and checks
 
-With filters cleared, the full period covers 40,575 hours, 3,290.65 vehicles per hour and 8.24 degrees Celsius. Cards shorten the first two values to 41K and 3.29K. The dates in the first two chart titles apply only to those charts.
+With filters cleared, the full period covers 40,575 hours, 3,290.65 vehicles per hour and 8.24 degrees Celsius. The dates in the first two chart titles apply only to those charts.
 
-1. Select High in Traffic category. Expect 6,107 hours before display rounding.
-2. Select Clear under Weather as well. Expect 1,763 hours.
-3. Drag the Hour handles to isolate the afternoon peak. Clear filters to restore the full period.
+1. Select High in Traffic category. Expect 6,107 hours and an average of 6,066.61 vehicles per hour.
+2. Select Clear under Weather as well. Expect 1,763 hours and 6,044.28 vehicles per hour.
+3. Set both Hour values to 16. Expect 304 hours and 6,415.54 vehicles per hour. Clear filters to restore the full period.
