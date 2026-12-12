@@ -7,12 +7,14 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 import pandas as pd
+import feature_engineering
 
 logger = logging.getLogger(__name__)
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 SOURCE = DATA / "Metro_Interstate_Traffic_Volume.csv"
 OUTPUT = DATA / "processed" / "traffic_clean.csv"
+FEATURES = OUTPUT.with_name("traffic_features.csv")
 LOG = HERE / "pipeline.log"
 COLUMNS = [
     "holiday", "temp", "rain_1h", "snow_1h", "clouds_all", "weather_main",
@@ -111,6 +113,11 @@ def run(source=SOURCE, output=OUTPUT):
     if output.resolve() in {source.resolve(), SOURCE.resolve(), LOG.resolve()} or output.suffix.lower() != ".csv":
         raise ValueError("Choose a separate CSV output path")
     result = clean(load_csv(source))
+    save_csv(result, output)
+    return result
+
+
+def save_csv(result, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     # Replace the previous result only after the complete CSV has been written.
     with NamedTemporaryFile(dir=output.parent, delete=False) as temp:
@@ -121,7 +128,6 @@ def run(source=SOURCE, output=OUTPUT):
     finally:
         pending.unlink(missing_ok=True)
     logger.info("Saved %s: %d rows, %d columns", output.name, *result.shape)
-    return result
 
 
 def main():
@@ -131,23 +137,34 @@ def main():
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
     formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(module)s | %(message)s")
-    logger.setLevel(logging.DEBUG if args.debug else logging.INFO)
-    logger.propagate = False
+    loggers = [logger, feature_engineering.logger]
     console = logging.StreamHandler()
     console.setFormatter(formatter)
-    logger.addHandler(console)
+    for target in loggers:
+        target.setLevel(logging.DEBUG if args.debug else logging.INFO)
+        target.propagate = False
+        target.addHandler(console)
+    handlers = [console]
     try:
         file_handler = logging.FileHandler(LOG, mode="w", encoding="utf-8")
         file_handler.setFormatter(formatter)
-        logger.addHandler(file_handler)
-        run(args.input, args.output)
+        handlers.append(file_handler)
+        for target in loggers:
+            target.addHandler(file_handler)
+        feature_path = args.output.with_name(args.output.stem + "_features.csv") if args.output != OUTPUT else FEATURES
+        if feature_path.resolve() in {args.input.resolve(), SOURCE.resolve()}:
+            raise ValueError("Feature output would overwrite the input")
+        cleaned = run(args.input, args.output)
+        hourly = feature_engineering.build_features(cleaned)
+        save_csv(hourly, feature_path)
     except (OSError, ValueError, pd.errors.ParserError, pd.errors.EmptyDataError, OverflowError):
         logger.error("Pipeline stopped. Check the CSV and file permissions.", exc_info=True)
         return 1
     finally:
-        for handler in list(logger.handlers):
+        for handler in handlers:
+            for target in loggers:
+                target.removeHandler(handler)
             handler.close()
-            logger.removeHandler(handler)
     return 0
 
 
