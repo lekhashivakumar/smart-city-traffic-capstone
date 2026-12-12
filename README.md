@@ -9,6 +9,10 @@ End-to-end Smart City Traffic Intelligence project on I-94 westbound traffic (Mi
 
 [Run the Python pipeline and traffic application](capstone_part2/README.md) or read the [two-page report](capstone_part2/traffic_report.pdf).
 
+## Part 3
+
+[Explore the machine learning notebooks and results](capstone_part3/README.md). The risk label is a weather and traffic proxy. No accident records were available.
+
 ## Prepare the input
 
 The repository includes `data/Metro_Interstate_Traffic_Volume.csv`. Check the original file in PowerShell before importing it.
