@@ -1,5 +1,7 @@
 # Part 2. Python traffic analytics
 
+Read the two-page findings report in [PDF](traffic_report.pdf) or [Word](traffic_report.docx). The default run performs cleaning, feature engineering and plotting in sequence. The CLI uses the saved hourly dataset.
+
 ## Task 1. Run the cleaning pipeline
 
 The [pipeline](pipeline.py) reads the [original CSV](../data/Metro_Interstate_Traffic_Volume.csv) and writes `data/processed/traffic_clean.csv`. It locates files relative to the script. The original CSV stays unchanged. The output is generated locally and excluded from Git.

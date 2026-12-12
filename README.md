@@ -5,6 +5,10 @@ End-to-end Smart City Traffic Intelligence project on I-94 westbound traffic (Mi
 
 [Run the SQLite analysis and review annual traffic and holiday temperatures](part1_data_analytics/sql/). The loader reads the original CSV in `data/`. Generated databases stay in `data/processed/`.
 
+## Part 2
+
+[Run the Python pipeline and traffic application](capstone_part2/README.md) or read the [two-page report](capstone_part2/traffic_report.pdf).
+
 ## Prepare the input
 
 The repository includes `data/Metro_Interstate_Traffic_Volume.csv`. Check the original file in PowerShell before importing it.
