@@ -1,0 +1,40 @@
+{
+  "experiment": "Hourly API candidates",
+  "selected": "v2",
+  "versions": [
+    {
+      "version": "v1",
+      "run_id": "2d55565af014480684fae319ea82ad26",
+      "params": {
+        "max_iter": 40,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1,
+        "random_state": 42,
+        "early_stopping": false
+      },
+      "sha256": "37847fcf8d69d8674c13eef0d0cc1f51b677272b8284f3b50e715fa48243a8da",
+      "validation_mae": 199.92648239467886,
+      "validation_r2": 0.9790455171027365,
+      "test_mae": 191.81034739302783,
+      "test_r2": 0.9808075147456327
+    },
+    {
+      "version": "v2",
+      "run_id": "0c8215646ddb4b9e82c386047862fcf4",
+      "params": {
+        "max_iter": 150,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.1,
+        "random_state": 42,
+        "early_stopping": false
+      },
+      "sha256": "45d0e31d9e8c0620fc5aa132bdb61a0a6a6ed79ff7e02159a61bc305fc655472",
+      "validation_mae": 168.4075469312221,
+      "validation_r2": 0.9835925603791476,
+      "test_mae": 163.47968454999878,
+      "test_r2": 0.9844990709236531
+    }
+  ],
+  "test_hours": 6461,
+  "threshold_multiplier": 1.25
+}

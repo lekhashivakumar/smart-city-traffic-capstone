@@ -64,13 +64,49 @@ python capstone_part3/recommend.py weekend 15 21 --weather rain
 python -m unittest discover -s capstone_part3 -p test_recommend.py -v
 ```
 
-Choose weekday or weekend and a start and exclusive end hour within 0?24 local time. Weather choices are any (default), rain, adverse and other. Each candidate needs 15 pre-2018 observations. The tool ranks hourly mean model estimates and breaks ties by earliest hour. It compares departure times on westbound I-94. It has no live speed, travel time or alternative route data.
+Choose weekday or weekend and a start and exclusive end hour within 0 to 24 local time. Weather choices are any (default), rain, adverse and other. Each candidate needs 15 pre-2018 observations. The tool ranks hourly mean model estimates and breaks ties by earliest hour. It compares departure times on westbound I-94. It has no live speed, travel time or alternative route data.
 
 The [2018 check](recommendation_checks.csv) covers 152 overlapping scenarios. Nine rainy weekend intervals lacked five observations for every candidate. In 135 of 143 evaluated scenarios the chosen hour had the lowest observed mean. A historical-mean rule agreed with the model in 142 cases. There is no clear advantage to model complexity in this comparison.
 
+## Run Task 6
+
+Open the [MLOps notebook](06_mlops.ipynb) to compare versions, call the API in memory and review the monthly error chart. From the repository root use a Python 3.13 environment separate from Task 3.
+
+```powershell
+python -m pip install -r capstone_part3/requirements_task6.txt
+python -m jupyterlab capstone_part3/06_mlops.ipynb
+```
+
+### Serve the saved model
+
+The [FastAPI simulation](traffic_api.py) loads the selected trusted local model from the [version manifest](deployment/versions.json). The SHA-256 check detects differences from the manifest. Only load trusted model files.
+
+```powershell
+python -m uvicorn traffic_api:app --app-dir capstone_part3 --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/docs and use Try it out on POST /predict. Paste the [example JSON](deployment/example.json) and execute. Six consecutive local readings, oldest first, yield the next hour, estimated vehicles per hour, version and MLflow run ID. Use whole hours without offsets, consistent with the source. The mock assumes an uninterrupted local clock and cannot resolve daylight saving ambiguities. GET /monitor returns the saved [monitoring results](deployment/monitor.csv) with simulated data separate. Stop the server with Ctrl+C.
+
+### Reproduce training and monitoring
+
+Generate the Part 2 processed data first. The [training script](train_api.py) reuses Task 3 windows and logs fresh runs in the Task 4 SQLite store. Each run of the script replaces both local candidates, their manifest and the alert table. MLflow retains historical copies. Stop the API before training and restart afterwards.
+
+```powershell
+python capstone_part3/train_api.py
+python -m unittest discover -s capstone_part3 -p test_api.py -v
+```
+
+In the Task 4 MLflow UI choose **Hourly API candidates**. Both versions use six counts and target calendar features. The two settings below describe the number of boosting iterations and maximum leaves per tree.
+
+| Version | Settings | 2017 validation MAE | 2018 MAE | 2018 R2 |
+|---|---|---:|---:|---:|
+| v1 | 40 iterations, 15 leaves | 199.93 | 191.81 | 0.981 |
+| v2 | 150 iterations, 31 leaves | 168.41 | 163.48 | 0.984 |
+
+The lower validation MAE selects v2 before test scoring. The illustrative alert limit is 125% of validation MAE, or 210.51 vehicles/hour. All nine observed months passed. Adding 1,000 vehicles to September predictions produced a synthetic alert. Investigate input quality and errors by time period before authorising any replacement. No live data collection or automated retraining occurs.
+
 ## Remaining assignment tasks
 
-6. Track versions, serve predictions through an API and simulate drift alerts.
 7. Evaluate uneven errors, coverage, oversight and sustainability.
 
 The final submission also needs MLflow logs, a consolidated report and a separate bias and fairness report.
