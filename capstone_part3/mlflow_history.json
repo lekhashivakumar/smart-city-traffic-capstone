@@ -1,0 +1,572 @@
+[
+  {
+    "artifacts": [
+      "metrics.csv",
+      "ridge.joblib",
+      "supervised.py"
+    ],
+    "canonical_sha256": {
+      "metrics.csv": "6e4d233eeaa170c4c9967b50fab1f6c884cfbba119c35eb4cdc1babff3728acc",
+      "models/ridge.joblib": "bc411f17837f6d543ba3cb79f8a1ed26993d3abf82391a4eb0a20b55748489e2",
+      "supervised.py": "7c43d9f3e37d4036a3d5303c896cdd8c8a069dba0f7faa45fd05e2980a84df7f"
+    },
+    "end_ms": 1797115601024,
+    "experiment": "Same-hour volume",
+    "metrics": {
+      "MAE": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115600978,
+          "value": 801.989502127258
+        }
+      ],
+      "R2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115600985,
+          "value": 0.7344716002334148
+        }
+      ]
+    },
+    "name": "ridge",
+    "params": {
+      "algorithm": "ridge",
+      "alpha": "1.0",
+      "input_set": "calendar_holiday_weather",
+      "scaler": "StandardScaler",
+      "target": "vehicles",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "780f34166e9947779229079bf6521e0f",
+    "start_ms": 1797115600921,
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "artifacts": [
+      "boost_volume.joblib",
+      "metrics.csv",
+      "supervised.py"
+    ],
+    "canonical_sha256": {
+      "metrics.csv": "6e4d233eeaa170c4c9967b50fab1f6c884cfbba119c35eb4cdc1babff3728acc",
+      "models/boost_volume.joblib": "417a9e08c7848c95df41df38396c2721efb110b0618e0b6d392f3c03db5cc51b",
+      "supervised.py": "7c43d9f3e37d4036a3d5303c896cdd8c8a069dba0f7faa45fd05e2980a84df7f"
+    },
+    "end_ms": 1797115601234,
+    "experiment": "Same-hour volume",
+    "metrics": {
+      "MAE": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601196,
+          "value": 235.8399196622002
+        }
+      ],
+      "R2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601202,
+          "value": 0.9622867837262816
+        }
+      ]
+    },
+    "name": "boost_volume",
+    "params": {
+      "algorithm": "boost_volume",
+      "early_stopping": "False",
+      "input_set": "calendar_holiday_weather",
+      "max_iter": "100",
+      "seed": "42",
+      "target": "vehicles",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "cab4ab4cf3724606bdca5c978e62ddef",
+    "start_ms": 1797115601140,
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "artifacts": [
+      "logistic.joblib",
+      "metrics.csv",
+      "supervised.py"
+    ],
+    "canonical_sha256": {
+      "metrics.csv": "6e4d233eeaa170c4c9967b50fab1f6c884cfbba119c35eb4cdc1babff3728acc",
+      "models/logistic.joblib": "1497389f4653132a5ef06c7df25cb60bd6edb709d77c908a2933757ef70ec705",
+      "supervised.py": "7c43d9f3e37d4036a3d5303c896cdd8c8a069dba0f7faa45fd05e2980a84df7f"
+    },
+    "end_ms": 1797115601450,
+    "experiment": "Proxy classification",
+    "metrics": {
+      "F1": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601411,
+          "value": 0.7943060498220641
+        }
+      ],
+      "ROC_AUC": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601416,
+          "value": 0.9837017202580676
+        }
+      ],
+      "accuracy": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601393,
+          "value": 0.95576304913516
+        }
+      ],
+      "precision": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601398,
+          "value": 0.811046511627907
+        }
+      ],
+      "recall": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601404,
+          "value": 0.7782426778242678
+        }
+      ]
+    },
+    "name": "logistic",
+    "params": {
+      "algorithm": "logistic",
+      "input_set": "calendar_holiday_weather",
+      "max_iter": "1000",
+      "scaler": "StandardScaler",
+      "target": "weather_volume_proxy",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "61ac1d9d89004bb585e403e63ed84d52",
+    "start_ms": 1797115601337,
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "artifacts": [
+      "boost_proxy.joblib",
+      "metrics.csv",
+      "supervised.py"
+    ],
+    "canonical_sha256": {
+      "metrics.csv": "6e4d233eeaa170c4c9967b50fab1f6c884cfbba119c35eb4cdc1babff3728acc",
+      "models/boost_proxy.joblib": "fbcf295cec2ebd99182885492a61b2481eb81ba0b5ff80e754daad2341b6adeb",
+      "supervised.py": "7c43d9f3e37d4036a3d5303c896cdd8c8a069dba0f7faa45fd05e2980a84df7f"
+    },
+    "end_ms": 1797115601656,
+    "experiment": "Proxy classification",
+    "metrics": {
+      "F1": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601616,
+          "value": 0.9443298969072164
+        }
+      ],
+      "ROC_AUC": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601622,
+          "value": 0.9979700590301558
+        }
+      ],
+      "accuracy": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601599,
+          "value": 0.987601408235114
+        }
+      ],
+      "precision": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601604,
+          "value": 0.9308943089430894
+        }
+      ],
+      "recall": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601610,
+          "value": 0.9581589958158996
+        }
+      ]
+    },
+    "name": "boost_proxy",
+    "params": {
+      "algorithm": "boost_proxy",
+      "early_stopping": "False",
+      "input_set": "calendar_holiday_weather",
+      "max_iter": "100",
+      "seed": "42",
+      "target": "weather_volume_proxy",
+      "test_hours": "6533",
+      "test_year": "2018",
+      "train_end": "2017"
+    },
+    "run_id": "fe1d9ed1ddc44a8c8ef678d0171bebfc",
+    "start_ms": 1797115601548,
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "artifacts": [
+      "cluster_profiles.csv",
+      "cluster_selection.csv",
+      "congestion_rules.csv",
+      "traffic_clusters.joblib",
+      "unsupervised.py"
+    ],
+    "canonical_sha256": {
+      "cluster_profiles.csv": "f07c982a24fa1c6b675b25d3956850256b3d900ac89a206b70c058469e5fe729",
+      "cluster_selection.csv": "b258df9a8f7ccf388f10a47073c8e342694e99ca1f614ba7b53bd15fcc67cd38",
+      "congestion_rules.csv": "ff387f1a047f061a5288f3b426f372b06c7d05cd09075a8cec41ae65852ccebd",
+      "models/traffic_clusters.joblib": "7ec27a82bc72a17450d132ae3d9d2b63829e8858900ff3fc6e332a4fdbd2ac33",
+      "unsupervised.py": "37b91b74d688e487dc0b8a835d045b085ab933e69e726d5a67f61c92c8768047"
+    },
+    "end_ms": 1797115601866,
+    "experiment": "Traffic conditions",
+    "metrics": {
+      "inertia": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601799,
+          "value": 26287.42960907
+        }
+      ],
+      "silhouette": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115601793,
+          "value": 0.43297998
+        }
+      ]
+    },
+    "name": "kmeans",
+    "params": {
+      "k": "7",
+      "n_init": "10",
+      "sample_hours": "2500",
+      "seed": "42",
+      "train_end": "2017"
+    },
+    "run_id": "922018ac237e4a9eb528fc88089df4f2",
+    "start_ms": 1797115601754,
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "artifacts": [
+      "demand.py",
+      "lstm_metrics.csv",
+      "lstm_predictions.csv"
+    ],
+    "canonical_sha256": {
+      "demand.py": "266c1adf0c77914a25774450c8bfe22a768a8b5ee71fbd8669e1b1b1140cf2b5",
+      "lstm_metrics.csv": "725cb1879a73391cbc92fac2c4b61b0b0c0b2c22a43ab4956f99d7187001e919",
+      "lstm_predictions.csv": "5b48f3219a4c35972d63e8e2e37cf8c69cbf32080f6df0e06fab3edf9e104d6b"
+    },
+    "end_ms": 1797115602178,
+    "experiment": "Next-hour forecast",
+    "metrics": {
+      "MAE": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115602135,
+          "value": 586.0656127929688
+        }
+      ],
+      "R2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115602142,
+          "value": 0.8311744332313538
+        }
+      ]
+    },
+    "name": "persistence",
+    "params": {
+      "algorithm": "persistence",
+      "horizon_hours": "1",
+      "lookback": "1",
+      "test_hours": "6461",
+      "test_year": "2018"
+    },
+    "run_id": "19fc5b36d8a84f9792b1787a87e3199e",
+    "start_ms": 1797115602100,
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "artifacts": [
+      "demand.py",
+      "demand_lstm.pt",
+      "lstm_history.csv",
+      "lstm_metrics.csv",
+      "lstm_predictions.csv",
+      "lstm_shap.csv"
+    ],
+    "canonical_sha256": {
+      "demand.py": "266c1adf0c77914a25774450c8bfe22a768a8b5ee71fbd8669e1b1b1140cf2b5",
+      "lstm_history.csv": "f84c0949b8411947b8014ab4223e33e9a758eb5728afe3b8ba98fe937eca21ce",
+      "lstm_metrics.csv": "725cb1879a73391cbc92fac2c4b61b0b0c0b2c22a43ab4956f99d7187001e919",
+      "lstm_predictions.csv": "5b48f3219a4c35972d63e8e2e37cf8c69cbf32080f6df0e06fab3edf9e104d6b",
+      "lstm_shap.csv": "13ebb4edc2af7bbbc545e11406efe21a8731d6b9014c490ca827e6e0b494ede7",
+      "models/demand_lstm.pt": "34c07f7b805900529090e72feb8d72d67136c6b0c36e800587659f40060743e0"
+    },
+    "end_ms": 1797115602568,
+    "experiment": "Next-hour forecast",
+    "metrics": {
+      "MAE": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115602385,
+          "value": 171.66285705566406
+        }
+      ],
+      "R2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797115602391,
+          "value": 0.9837760925292968
+        }
+      ],
+      "validation_mae": [
+        {
+          "step": 1,
+          "timestamp_ms": 1797115602399,
+          "value": 359.1386413574219
+        },
+        {
+          "step": 2,
+          "timestamp_ms": 1797115602405,
+          "value": 247.54708862304688
+        },
+        {
+          "step": 3,
+          "timestamp_ms": 1797115602413,
+          "value": 222.5514678955078
+        },
+        {
+          "step": 4,
+          "timestamp_ms": 1797115602420,
+          "value": 201.3073272705078
+        },
+        {
+          "step": 5,
+          "timestamp_ms": 1797115602430,
+          "value": 202.51138305664065
+        },
+        {
+          "step": 6,
+          "timestamp_ms": 1797115602438,
+          "value": 197.94906616210935
+        },
+        {
+          "step": 7,
+          "timestamp_ms": 1797115602444,
+          "value": 188.75152587890625
+        },
+        {
+          "step": 8,
+          "timestamp_ms": 1797115602451,
+          "value": 188.05023193359372
+        },
+        {
+          "step": 9,
+          "timestamp_ms": 1797115602458,
+          "value": 187.4557342529297
+        },
+        {
+          "step": 10,
+          "timestamp_ms": 1797115602464,
+          "value": 189.1633758544922
+        },
+        {
+          "step": 11,
+          "timestamp_ms": 1797115602470,
+          "value": 181.7063446044922
+        },
+        {
+          "step": 12,
+          "timestamp_ms": 1797115602476,
+          "value": 190.2860107421875
+        },
+        {
+          "step": 13,
+          "timestamp_ms": 1797115602481,
+          "value": 181.7189483642578
+        },
+        {
+          "step": 14,
+          "timestamp_ms": 1797115602488,
+          "value": 179.63636779785156
+        },
+        {
+          "step": 15,
+          "timestamp_ms": 1797115602496,
+          "value": 178.6564178466797
+        }
+      ]
+    },
+    "name": "lstm",
+    "params": {
+      "algorithm": "lstm",
+      "batch_size": "256",
+      "hidden_size": "24",
+      "horizon_hours": "1",
+      "learning_rate": "0.006",
+      "lookback": "6",
+      "seed": "42",
+      "selected_epoch": "15",
+      "test_hours": "6461",
+      "test_year": "2018",
+      "train_end": "2016",
+      "validation_year": "2017"
+    },
+    "run_id": "7253ba4a4ec249d69084c00bce4edc3a",
+    "start_ms": 1797115602310,
+    "status": "FINISHED",
+    "version": "1.0"
+  },
+  {
+    "artifacts": [
+      "train_api.py",
+      "v1.joblib"
+    ],
+    "canonical_sha256": {
+      "deployment/v1.joblib": "37847fcf8d69d8674c13eef0d0cc1f51b677272b8284f3b50e715fa48243a8da"
+    },
+    "end_ms": 1797118447272,
+    "experiment": "Hourly API candidates",
+    "metrics": {
+      "test_mae": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118447254,
+          "value": 191.81034739302783
+        }
+      ],
+      "test_r2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118447254,
+          "value": 0.9808075147456327
+        }
+      ],
+      "validation_mae": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118446668,
+          "value": 199.92648239467886
+        }
+      ],
+      "validation_r2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118446668,
+          "value": 0.9790455171027365
+        }
+      ]
+    },
+    "name": "hourly-v1",
+    "params": {
+      "algorithm": "HistGradientBoostingRegressor",
+      "early_stopping": "False",
+      "horizon": "1",
+      "learning_rate": "0.1",
+      "lookback": "6",
+      "max_iter": "40",
+      "max_leaf_nodes": "15",
+      "random_state": "42",
+      "train_hours": "19102",
+      "validation_hours": "8589",
+      "validation_year": "2017"
+    },
+    "run_id": "2d55565af014480684fae319ea82ad26",
+    "start_ms": 1797118446448,
+    "status": "FINISHED",
+    "version": "v1"
+  },
+  {
+    "artifacts": [
+      "monitor.csv",
+      "train_api.py",
+      "v2.joblib"
+    ],
+    "canonical_sha256": {
+      "deployment/v2.joblib": "45d0e31d9e8c0620fc5aa132bdb61a0a6a6ed79ff7e02159a61bc305fc655472"
+    },
+    "end_ms": 1797118447440,
+    "experiment": "Hourly API candidates",
+    "metrics": {
+      "observed_alerts": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118447428,
+          "value": 0.0
+        }
+      ],
+      "test_mae": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118447371,
+          "value": 163.47968454999878
+        }
+      ],
+      "test_r2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118447371,
+          "value": 0.9844990709236531
+        }
+      ],
+      "validation_mae": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118447118,
+          "value": 168.4075469312221
+        }
+      ],
+      "validation_r2": [
+        {
+          "step": 0,
+          "timestamp_ms": 1797118447118,
+          "value": 0.9835925603791476
+        }
+      ]
+    },
+    "name": "hourly-v2",
+    "params": {
+      "algorithm": "HistGradientBoostingRegressor",
+      "early_stopping": "False",
+      "horizon": "1",
+      "learning_rate": "0.1",
+      "lookback": "6",
+      "max_iter": "150",
+      "max_leaf_nodes": "31",
+      "random_state": "42",
+      "train_hours": "19102",
+      "validation_hours": "8589",
+      "validation_year": "2017"
+    },
+    "run_id": "0c8215646ddb4b9e82c386047862fcf4",
+    "start_ms": 1797118446741,
+    "status": "FINISHED",
+    "version": "v2"
+  }
+]

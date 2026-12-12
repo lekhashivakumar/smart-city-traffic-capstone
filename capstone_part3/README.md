@@ -1,5 +1,23 @@
 # Smart City Mobility Part 3
 
+## Verify the saved results first
+
+Read the [review and evidence](review.md). The [MLflow history](mlflow_history.json) includes all seven historical runs and two training runs, with parameters, version labels, metric steps and timestamps. From the repository root run this check before rerunning any training notebook. It needs only Python.
+
+```powershell
+python capstone_part3/verify_runs.py
+```
+
+This compares saved metrics and artifact checksums. The portable check normalises line endings for Python and CSV files only. The original MLflow checksums still describe the exact bytes logged during each run.
+
+For an end-to-end rebuild use the Task 6 dependencies for Tasks 1, 2 and 4-7, and the separate Task 3 environment for the LSTM. Generate the Part 2 data first. Run the training notebooks for Tasks 1-3, the Task 4 import, then Tasks 4 and 5. Run the Task 6 training script before the last two notebooks. In the Task 6 environment refresh the log from the new local runs and run the checks.
+
+```powershell
+python capstone_part3/verify_runs.py --export
+python capstone_part3/verify_runs.py
+python -m unittest discover -s capstone_part3 -v
+```
+
 ## Run Task 1
 
 From the repository root in Python 3.13, run the following commands.
