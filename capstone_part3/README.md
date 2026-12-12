@@ -105,8 +105,21 @@ In the Task 4 MLflow UI choose **Hourly API candidates**. Both versions use six 
 
 The lower validation MAE selects v2 before test scoring. The illustrative alert limit is 125% of validation MAE, or 210.51 vehicles/hour. All nine observed months passed. Adding 1,000 vehicles to September predictions produced a synthetic alert. Investigate input quality and errors by time period before authorising any replacement. No live data collection or automated retraining occurs.
 
-## Remaining assignment tasks
+## Run Task 7
 
-7. Evaluate uneven errors, coverage, oversight and sustainability.
+Read the bias and fairness report in [Word](bias_fairness_report.docx) or [PDF](bias_fairness_report.pdf). The [executed notebook](07_responsible_ai.ipynb) compares errors by day type, weather, local time and holiday status, then verifies group totals against the original results.
 
-The final submission also needs MLflow logs, a consolidated report and a separate bias and fairness report.
+Use the Task 6 environment with the Part 2 processed files and saved Task 1 and Task 6 models. Run these commands from the repository root.
+
+```powershell
+python capstone_part3/fairness.py
+python -m jupyterlab capstone_part3/07_responsible_ai.ipynb
+```
+
+The [audit script](fairness.py) regenerates [group metrics](fairness_metrics.csv). Blank rates have no eligible denominator. Each dimension independently partitions the same observed test hours. The forecast needs six prior counts and therefore covers fewer hours than classification. The analysis describes operational reliability and cannot establish demographic fairness or actual crash risk.
+
+The Word and PDF reports describe the saved v2 forecast and the Task 1 proxy classifier. Review the findings again if the models change.
+
+## Final submission
+
+The consolidated capstone report across all three parts remains to be prepared.
