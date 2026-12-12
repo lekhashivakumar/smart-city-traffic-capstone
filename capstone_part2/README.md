@@ -56,6 +56,19 @@ The [plotting module](visualizations.py) regenerates these figures on each defau
 2. [Day of week](figures/weekly.png) shows the highest hourly mean on Fridays (3,675) and the lowest on Sundays (2,426).
 3. [Weekday congestion](figures/congestion.png) shows that 91.15% of observed weekday 16:00 hours exceeded 5,500 vehicles. Orange bars indicate at least half the observed hours crossed the threshold. Volume alone cannot establish delays.
 
+## Task 4. Query the hourly dataset
+
+Run [the application](traffic_app.py) after the default pipeline. Use one command at a time from the repository root.
+
+```text
+python capstone_part2/traffic_app.py date 2017-09-04
+python capstone_part2/traffic_app.py compare
+python capstone_part2/traffic_app.py peak weekday
+python capstone_part2/traffic_app.py peak weekend
+```
+
+The date command lists recorded hours, vehicles, Celsius and the quartile category. The comparison weights each observed hour equally. Peak selects the local hour with the highest mean and takes the earlier hour in a tie. Errors explain invalid or missing dates. Commands, arguments and errors go to the console and append to traffic_app.log beside the script. Only direct answers use standard output.
+
 ## Logging
 
 The entry point configures a named logger with console and UTF-8 file handlers. Each run replaces the sample log. Every entry includes its timestamp, severity, module and message.
